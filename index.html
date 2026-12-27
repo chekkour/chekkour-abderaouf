@@ -295,10 +295,11 @@ section:not(.hero) .eyebrow,.project .tag{display:none}
     var btn = document.getElementById('langBtn');
     var saved;
     try { saved = localStorage.getItem('lang'); } catch(e){}
-    if (saved === 'fr' || saved === 'en') {
-      document.body.dataset.lang = saved;
-      document.documentElement.lang = saved;
-    }
+    // Saved choice first; otherwise English for English browsers, French for everyone else.
+    var first = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+    var lang = (saved === 'fr' || saved === 'en') ? saved : (/^en\b/i.test(first) ? 'en' : 'fr');
+    document.body.dataset.lang = lang;
+    document.documentElement.lang = lang;
     btn.addEventListener('click', function(){
       var next = document.body.dataset.lang === 'fr' ? 'en' : 'fr';
       document.body.dataset.lang = next;
